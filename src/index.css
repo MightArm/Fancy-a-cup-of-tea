@@ -1,0 +1,311 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Vazirmatn — self-hosted variable font (Arabic + Latin subsets).
+   Loading it locally avoids a third-party request and keeps the site
+   usable on networks where Google Fonts is unreliable.
+   ------------------------------------------------------------------ */
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/vazirmatn-arabic.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF,
+    U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC,
+    U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF,
+    U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32,
+    U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B,
+    U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D,
+    U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77,
+    U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3,
+    U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/vazirmatn-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+    U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+    U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/vazirmatn-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ------------------------------------------------------------------
+   Design tokens
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+
+  --color-paper: #f7f2e9;
+  --color-paper-2: #eee5d8;
+  --color-paper-3: #e5d8c6;
+  --color-cream: #fffdf8;
+  --color-ink: #30251f;
+  --color-ink-muted: #6e6054;
+  --color-ink-soft: #7d6e5f;
+  --color-tea: #a66d43;
+  --color-tea-strong: #7c4a2a;
+  --color-tea-soft: #ebdcc8;
+  --color-sage: #87917a;
+  --color-sage-strong: #58634e;
+  --color-line: #ded3c4;
+  --color-error: #9b3a2b;
+  --color-success: #4d6847;
+  --color-focus: #7c4a2a;
+
+  --text-hero: clamp(3rem, 8.2vw, 6.7rem);
+  --text-hero--line-height: 1.08;
+  --text-display: clamp(1.8rem, 4.2vw, 3.2rem);
+  --text-display--line-height: 1.3;
+  --text-lead: clamp(1.0625rem, 1.5vw, 1.25rem);
+  --text-lead--line-height: 1.9;
+  --text-body: 1rem;
+  --text-body--line-height: 1.85;
+  --text-small: 0.875rem;
+  --text-label: 0.75rem;
+
+  --radius-card: 0.75rem;
+  --shadow-cover: 0 22px 40px -28px rgb(48 37 31 / 0.55), 0 2px 0 rgb(48 37 31 / 0.06);
+  --shadow-lift: 0 18px 35px -26px rgb(48 37 31 / 0.45);
+}
+
+/* ------------------------------------------------------------------
+   Base
+   ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background: var(--color-paper);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    overflow-x: clip;
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(ellipse 55% 38% at 100% 0%, rgb(166 109 67 / 0.045), transparent 72%),
+      radial-gradient(ellipse 48% 34% at 0% 8%, rgb(135 145 122 / 0.055), transparent 70%);
+    background-repeat: no-repeat;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* A very light paper grain. Purely decorative and never intercepts input. */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.026;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-tea);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.25rem;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  input,
+  textarea {
+    color: var(--color-ink);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Layout and small shared pieces
+   ------------------------------------------------------------------ */
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+
+  .section-pad {
+    padding-block: clamp(4rem, 8vw, 7.5rem);
+  }
+
+  .cover-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--color-paper-2);
+    box-shadow: var(--shadow-cover);
+  }
+
+  .cover-frame::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 7px;
+    background: linear-gradient(
+      to left,
+      rgb(48 37 31 / 0.2),
+      rgb(48 37 31 / 0.04) 55%,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .demo-stripes {
+    background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0 11px,
+      rgb(135 145 122 / 0.07) 11px 22px
+    );
+  }
+
+  .status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-line);
+    background: var(--color-cream);
+    padding-inline: 0.6rem;
+    padding-block: 0.2rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-ink-muted);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reveal (only when JS is running; without JS everything stays visible)
+   ------------------------------------------------------------------ */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.6s cubic-bezier(0.22, 0.61, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  will-change: auto;
+}
+
+/* ------------------------------------------------------------------
+   Hero steam — the only continuous decorative motion on the page.
+   ------------------------------------------------------------------ */
+@keyframes steam-rise {
+  0%,
+  100% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0.36;
+  }
+  50% {
+    transform: translateY(-7px) scaleX(1.04);
+    opacity: 0.68;
+  }
+}
+
+.steam-path {
+  animation: steam-rise 7s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.steam-path:nth-of-type(2) {
+  animation-delay: -2.2s;
+}
+
+.steam-path:nth-of-type(3) {
+  animation-delay: -4.4s;
+}
+
+@keyframes result-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+.result-in {
+  animation: result-in 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* ------------------------------------------------------------------
+   Reduced motion
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
