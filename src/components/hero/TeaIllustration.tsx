@@ -24,7 +24,11 @@ export function TeaIllustration() {
           <stop offset="1" stopColor="#8F5732" />
         </linearGradient>
         <clipPath id="hero-cup-clip">
-          <path d="M350 360h92l-10 72c-3 17-16 29-33 29h-6c-17 0-30-12-33-29Z" />
+          <path d="M350 360C375 348 417 348 442 360l-10 72c-3 17-16 29-33 29h-6c-17 0-30-12-33-29Z" />
+          {/* <path d="M350 350H442L432 432c-3 17-16 29-33 29h-6c-17 0-30-12-33-29H350Z"
+          /> */}
+          {/* <path d="M350 360h92l-10 72c-3 17-16 29-33 29h-6c-17 0-30-12-33-29Z"
+          /> */}
         </clipPath>
       </defs>
 
@@ -69,56 +73,70 @@ export function TeaIllustration() {
         {/* Kettle — appears only during the scroll sequence */}
         <g className="hero-kettle">
           <path
-            d="M406 249c0-22 15-38 34-38s34 16 34 38v17c0 22-15 36-34 36s-34-14-34-36Z"
+            d="M407 249c0-22 18-38 42-38s42 16 42 38v17c0 22-18 36-42 36s-42-14-42-36Z"
+            // d="M398 249c0-22 18-38 42-38s42 16 42 38v17c0 22-18 36-42 36s-42-14-42-36Z"
             fill="#87917A"
             stroke="#7C4A2A"
             strokeWidth="1.7"
             strokeLinejoin="round"
           />
+          {/* Body highlight */}
           <path
-            d="M414 248c9-14 21-21 26-21s17 7 26 21"
+            d="M417 248c10-14 25-21 32-21s22 7 32 21"
+            // d="M408 248c10-14 25-21 32-21s22 7 32 21"
             fill="none"
             stroke="#A9B09C"
             strokeWidth="4"
             strokeLinecap="round"
             opacity="0.55"
           />
+          {/* Lid */}
           <ellipse
-            cx="440"
+            cx="449"
             cy="211"
-            rx="18"
+            rx="22"
             ry="4.2"
             fill="#A9B09C"
             stroke="#7C4A2A"
             strokeWidth="1.5"
           />
-          <circle cx="440" cy="203" r="3" fill="#7C4A2A" />
-          <path
-            d="M474 240c14-2 22 11 17 23-4 7-10 11-17 11"
+          {/* //handle */}
+          <circle cx="449" cy="203" r="3" fill="#7C4A2A" />
+          {/* <circle cx="440" cy="203" r="3" fill="#7C4A2A" /> */}
+          <path 
+          // handle
+            d="M483 240c14-2 22 11 17 23-4 7-10 11-17 11"
+            // d="M474 240c14-2 22 11 17 23-4 7-10 11-17 11"
             fill="none"
             stroke="#7C4A2A"
             strokeWidth="2.4"
             strokeLinecap="round"
           />
           <path
-            d="M404 249 385 297 391 301 414 256Z"
+            d="M413 249 393 225 389 230 413 260Z"
+            // idk - top right - bottom left - bottm right
+            // d="M404 249 384 297 391 301 414 256Z"
+            // d="M404 249 C398 262 391 283 386 297 L392 300 C398 280 408 260 414 255 Z"
+            // d="M408.6 250.4 L381.5 294.3 L386.7 299.3 L417.2 259 Z"
             fill="#87917A"
             stroke="#7C4A2A"
             strokeWidth="1.5"
             strokeLinejoin="round"
           />
-          <path
+          {/* <path
             d="M407 254 390 294"
+            // d="M407 254 390 294"
             fill="none"
             stroke="#A9B09C"
             strokeWidth="1.6"
             strokeLinecap="round"
             opacity="0.6"
-          />
+          /> */}
         </g>
         <path
           className="hero-pour"
-          d="M388 300 394 462"
+          d="M377 232 375 654"
+          // d="M388 300 394 654"
           fill="none"
           stroke="#A66D43"
           strokeWidth="2.2"
@@ -178,12 +196,14 @@ export function TeaIllustration() {
         <path
           d="M350 360h92l-10 72c-3 17-16 29-33 29h-6c-17 0-30-12-33-29Z"
           fill="url(#hero-cup)"
-          fillOpacity="0.5"
+          fillOpacity="0.1"
           stroke="#7C4A2A"
           strokeWidth="1.8"
         />
+        {/* why */}
         <path
-          d="M442 378c32-5 38 36 2 39"
+          transform="rotate(10 440 378)"
+          d="M440 378c32-5 33 36 2 39"
           fill="none"
           stroke="#7C4A2A"
           strokeWidth="2"
@@ -211,7 +231,7 @@ export function TeaIllustration() {
           rx="46"
           ry="9.5"
           fill="#F4E9D9"
-          fillOpacity="0.18"
+          fillOpacity="0"
           stroke="#7C4A2A"
           strokeWidth="1.8"
         />
