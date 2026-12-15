@@ -19,6 +19,13 @@ export function TeaIllustration() {
           <stop offset="0" stopColor="#FFFDF8" />
           <stop offset="1" stopColor="#F1E7D8" />
         </linearGradient>
+        <linearGradient id="hero-tea" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#B77B4D" />
+          <stop offset="1" stopColor="#8F5732" />
+        </linearGradient>
+        <clipPath id="hero-cup-clip">
+          <path d="M350 360h92l-10 72c-3 17-16 29-33 29h-6c-17 0-30-12-33-29Z" />
+        </clipPath>
       </defs>
 
       {/* Arch panel */}
@@ -59,6 +66,64 @@ export function TeaIllustration() {
           strokeLinecap="round"
         />
 
+        {/* Kettle — appears only during the scroll sequence */}
+        <g className="hero-kettle">
+          <path
+            d="M406 249c0-22 15-38 34-38s34 16 34 38v17c0 22-15 36-34 36s-34-14-34-36Z"
+            fill="#87917A"
+            stroke="#7C4A2A"
+            strokeWidth="1.7"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M414 248c9-14 21-21 26-21s17 7 26 21"
+            fill="none"
+            stroke="#A9B09C"
+            strokeWidth="4"
+            strokeLinecap="round"
+            opacity="0.55"
+          />
+          <ellipse
+            cx="440"
+            cy="211"
+            rx="18"
+            ry="4.2"
+            fill="#A9B09C"
+            stroke="#7C4A2A"
+            strokeWidth="1.5"
+          />
+          <circle cx="440" cy="203" r="3" fill="#7C4A2A" />
+          <path
+            d="M474 240c14-2 22 11 17 23-4 7-10 11-17 11"
+            fill="none"
+            stroke="#7C4A2A"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M404 249 385 297 391 301 414 256Z"
+            fill="#87917A"
+            stroke="#7C4A2A"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M407 254 390 294"
+            fill="none"
+            stroke="#A9B09C"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            opacity="0.6"
+          />
+        </g>
+        <path
+          className="hero-pour"
+          d="M388 300 394 462"
+          fill="none"
+          stroke="#A66D43"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
         {/* Table */}
         <path d="M36 492h488v104H36Z" fill="url(#hero-table)" />
         <path d="M36 492h488" stroke="#A66D43" strokeWidth="1.5" strokeOpacity="0.55" />
@@ -94,10 +159,26 @@ export function TeaIllustration() {
           strokeWidth="1.2"
         />
 
-        {/* Cup */}
+        {/* Cup — glass body so the tea level is visible */}
+        <g clipPath="url(#hero-cup-clip)">
+          <g className="hero-tea">
+            <rect x="342" y="360" width="108" height="116" fill="url(#hero-tea)" />
+            <ellipse cx="396" cy="360" rx="43" ry="8.8" fill="#9C6238" />
+            <ellipse cx="396" cy="360" rx="36.5" ry="6.2" fill="#83502E" />
+            <path
+              d="M372 358c12-4 36-4 48 0"
+              fill="none"
+              stroke="#D6A276"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+              strokeOpacity="0.8"
+            />
+          </g>
+        </g>
         <path
           d="M350 360h92l-10 72c-3 17-16 29-33 29h-6c-17 0-30-12-33-29Z"
           fill="url(#hero-cup)"
+          fillOpacity="0.5"
           stroke="#7C4A2A"
           strokeWidth="1.8"
         />
@@ -116,19 +197,49 @@ export function TeaIllustration() {
           strokeOpacity="0.8"
           strokeLinecap="round"
         />
-        <ellipse cx="396" cy="360" rx="46" ry="9.5" fill="#9C6238" />
-        <ellipse cx="396" cy="360" rx="40" ry="7" fill="#83502E" />
         <path
-          d="M372 356c12-5 36-5 48 0"
+          d="M360 374c-2 22 3 42 11 55"
           fill="none"
-          stroke="#C58D5F"
-          strokeWidth="1.2"
+          stroke="#FFFDF8"
+          strokeWidth="3"
           strokeLinecap="round"
-          strokeOpacity="0.8"
+          opacity="0.45"
         />
+        <ellipse
+          cx="396"
+          cy="360"
+          rx="46"
+          ry="9.5"
+          fill="#F4E9D9"
+          fillOpacity="0.18"
+          stroke="#7C4A2A"
+          strokeWidth="1.8"
+        />
+        <ellipse
+          cx="396"
+          cy="360"
+          rx="41.5"
+          ry="8"
+          fill="none"
+          stroke="#C8B49C"
+          strokeWidth="1"
+          opacity="0.7"
+        />
+        <g clipPath="url(#hero-cup-clip)">
+          <ellipse
+            className="hero-pour-splash"
+            cx="396"
+            cy="360"
+            rx="15"
+            ry="2.7"
+            fill="none"
+            stroke="#C58D5F"
+            strokeWidth="1.1"
+          />
+        </g>
 
         {/* Steam */}
-        <g fill="none" stroke="#A66D43" strokeWidth="2.2" strokeLinecap="round">
+        <g className="hero-steam" fill="none" stroke="#A66D43" strokeWidth="2.2" strokeLinecap="round">
           <path className="steam-path" d="M370 344c-12-22 12-34 0-60" opacity="0.5" />
           <path className="steam-path" d="M396 344c-12-26 12-38 0-66" opacity="0.4" />
           <path className="steam-path" d="M422 344c-12-22 12-34 0-56" opacity="0.35" />
