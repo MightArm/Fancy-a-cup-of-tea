@@ -194,7 +194,8 @@ export function TeaIllustration() {
           </g>
         </g>
         <path
-          d="M350 360h92l-10 72c-3 17-16 29-33 29h-6c-17 0-30-12-33-29Z"
+          d="M442 360l-10 72c-3 17-16 29-33 29h-6c-17 0-30-12-33-29L350 360"
+          // d="M350 360h92l-10 72c-3 17-16 29-33 29h-6c-17 0-30-12-33-29Z"
           fill="url(#hero-cup)"
           fillOpacity="0.1"
           stroke="#7C4A2A"
