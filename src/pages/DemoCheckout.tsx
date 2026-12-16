@@ -101,9 +101,13 @@ export function DemoCheckout({donationId}: {donationId: string}) {
     <PaymentShell>
       <div className="result-in overflow-hidden rounded-card border border-sage/45 bg-paper shadow-[0_22px_60px_-45px_rgba(48,37,31,0.6)]">
         <div className="demo-stripes border-b border-sage/35 bg-sage/10 px-5 py-3 text-center">
-          <p className="flex items-center justify-center gap-2 text-xs font-bold text-sage-strong">
+          {/* <p className="flex items-center justify-center gap-2 text-xs font-bold text-sage-strong">
             <Icon name="info" size={15} />
             حالت نمایشی · هیچ پرداخت واقعی انجام نمی‌شود
+          </p> */}
+          <p className="flex items-center justify-center gap-2 text-xs font-bold text-sage-strong">
+            <Icon name="info" size={15} />
+            این صفحه برای اطمینان از پرداختته
           </p>
         </div>
 
@@ -112,15 +116,14 @@ export function DemoCheckout({donationId}: {donationId: string}) {
             <Icon name="cup" size={24} />
           </span>
           <h1 className="mt-4 text-center text-2xl font-extrabold text-ink">
-            این فقط یه پرداخت آزمایشیه
+           مطمئنی می‌خوای ادامه بدی؟
           </h1>
           <p className="mx-auto mt-3 max-w-md text-center text-sm leading-7 text-ink-muted">
-            این صفحه شبیه یه درگاه پرداخته، ولی به هیچ بانک یا درگاهی وصل نیست. با زدن دکمهٔ
-            زیر هیچ مبلغی از حساب تو کم نمی‌شه و هیچ حمایت واقعی ثبت نمی‌شه.
+از نیت شما بابت این حرکتتون قدردانی می‌کنیم.
           </p>
 
           <div className="mt-6 rounded-[8px] border border-line bg-cream/70 p-4">
-            <p className="text-[0.68rem] font-semibold text-ink-soft">مبلغ آزمایشی</p>
+            <p className="text-[0.68rem] font-semibold text-ink-soft">مبلغ</p>
             <p className="mt-1 text-[1.9rem] leading-tight font-extrabold tabular-nums text-tea-strong">
               {formatToman(donation.amountToman)}
             </p>
@@ -160,7 +163,7 @@ export function DemoCheckout({donationId}: {donationId: string}) {
                   </>
                 ) : (
                   <>
-                    ثبت نتیجهٔ آزمایشی
+                    ثبت
                     <Icon name="check" size={17} />
                   </>
                 )}
@@ -179,7 +182,7 @@ export function DemoCheckout({donationId}: {donationId: string}) {
                     داریم لغو می‌کنیم...
                   </>
                 ) : (
-                  'انصراف از این آزمایش'
+                  'انصراف'
                 )}
               </Button>
             </div>
