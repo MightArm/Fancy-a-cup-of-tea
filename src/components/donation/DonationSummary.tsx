@@ -78,12 +78,12 @@ export function DonationSummary({
         </div>
       </dl>
 
-      {mode === 'demo' && (
+      {/* {mode === 'demo' && (
         <p className="mt-4 flex items-start gap-2 border-t border-line pt-3 text-[0.7rem] leading-5 text-sage-strong">
           <Icon name="info" size={14} className="mt-0.5 shrink-0" />
           این یه حمایت نمایشیه؛ هیچ مبلغی جابه‌جا نمی‌شه.
         </p>
-      )}
+      )} */}
 
       {mode === 'live' && (
         <p className="mt-4 flex items-start gap-2 border-t border-line pt-3 text-[0.7rem] leading-5 text-ink-muted">

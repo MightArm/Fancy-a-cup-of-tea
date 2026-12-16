@@ -195,7 +195,7 @@ export function BookCover({book, className}: {book: Book; className?: string}) {
       >
         <p className="text-[1.08rem] leading-6 font-extrabold">{book.persianTitle}</p>
         <p className="mt-1 text-[0.66rem] opacity-75">{book.author}</p>
-        <p className="mt-3 text-[0.54rem] opacity-45">یه چای مهمونمون کن</p>
+        {/* <p className="mt-3 text-[0.54rem] opacity-45">یه چای مهمونمون کن</p> */}
       </div>
     </div>
   );

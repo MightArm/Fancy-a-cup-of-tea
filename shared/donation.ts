@@ -13,14 +13,14 @@ export const DONATION_CATEGORIES = [
     id: 'sugar',
     title: 'یه دونه قند',
     subtitle: 'یه دلگرمی کوچیک',
-    amountToman: 20_000,
+    amountToman: 40_000,
     icon: 'candy',
   },
   {
     id: 'tea',
     title: 'یه لیوان چای',
     subtitle: 'سوخت یه جلسه ترجمه',
-    amountToman: 50_000,
+    amountToman: 70_000,
     icon: 'tea',
   },
   {
