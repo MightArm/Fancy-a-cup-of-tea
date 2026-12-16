@@ -19,7 +19,7 @@ export class ApiError extends Error {
   }
 }
 
-const fallbackError = 'ارتباط با سرور برقرار نشد. لطفاً دوباره امتحان کن.';
+const fallbackError = 'پرنک بود متاسفانه ما درگاه پرداخت نداریم. ولی اگه خیلی اصرار دارید میتونید به شماره شبا IR38 0560 0806 8000 5299 1830 02 به نام نگار حاتمی و مهدی جان نثاری مبلغی رو برای حمایت از ما واریز کنید. مرسی!';
 
 async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
   let response: Response;
