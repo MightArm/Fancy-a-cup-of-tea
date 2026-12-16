@@ -83,7 +83,8 @@
 
 :root {
   --header-h: 4rem;
-  --hero-travel: 560px;
+  --hero-travel: 2000px; /* faster animation */
+  /* --hero-travel: 560px; */
 }
 
 @media (min-width: 768px) {
